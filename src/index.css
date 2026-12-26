@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #f6f5f1;
+    color: #111827;
+  }
+}
+
+/* Editorial legal document typography */
+.doc-paper {
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 30px rgba(15, 23, 42, 0.05);
+}
+
+/* Subtle custom scrollbars for split panes */
+.pane-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.pane-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pane-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+
+.pane-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Highlight mark animations */
+.clause-mark {
+  border-radius: 4px;
+  padding: 1px 3px;
+  margin: 0 -1px;
+  cursor: pointer;
+  transition: background-color 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.clause-mark-high {
+  background-color: rgba(239, 68, 68, 0.14);
+  border-bottom: 2px solid #dc2626;
+  color: #7f1d1d;
+}
+
+.clause-mark-high:hover,
+.clause-mark-high.is-active {
+  background-color: rgba(239, 68, 68, 0.28);
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35);
+}
+
+.clause-mark-medium {
+  background-color: rgba(245, 158, 11, 0.18);
+  border-bottom: 2px solid #d97706;
+  color: #78350f;
+}
+
+.clause-mark-medium:hover,
+.clause-mark-medium.is-active {
+  background-color: rgba(245, 158, 11, 0.32);
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.35);
+}
+
+.clause-mark-fair {
+  background-color: rgba(16, 185, 129, 0.14);
+  border-bottom: 2px solid #059669;
+  color: #064e3b;
+}
+
+.clause-mark-fair:hover,
+.clause-mark-fair.is-active {
+  background-color: rgba(16, 185, 129, 0.28);
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.35);
+}
+
+.clause-mark-resolved {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-bottom: 2px dashed #10b981;
+  color: #065f46;
+  opacity: 0.78;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s infinite;
+}
+
+@keyframes scanBeam {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(350%);
+  }
+}
+
+.scan-beam {
+  animation: scanBeam 1.6s ease-in-out infinite;
+}
+
+/* Grid texture for subtle hero background */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Clean print report formatting */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-full {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
